@@ -40,7 +40,7 @@ export default function Footer() {
                 <a
                   href={PERSONAL_INFO.socialLinks.github}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label="GitHub"
                   className="w-9 h-9 rounded-lg bg-[#111820] border border-[#29313B] hover:border-[#F59E0B] text-[#A1A1AA] hover:text-[#F59E0B] flex items-center justify-center transition-colors"
                 >
@@ -51,7 +51,7 @@ export default function Footer() {
                 <a
                   href={PERSONAL_INFO.socialLinks.linkedin}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label="LinkedIn"
                   className="w-9 h-9 rounded-lg bg-[#111820] border border-[#29313B] hover:border-[#F59E0B] text-[#A1A1AA] hover:text-[#F59E0B] flex items-center justify-center transition-colors"
                 >

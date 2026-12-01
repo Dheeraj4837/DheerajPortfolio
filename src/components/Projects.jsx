@@ -171,7 +171,7 @@ export default function Projects() {
                       <a
                         href={project.liveUrl}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-orange-gradient text-[#0B0F14] font-heading font-semibold text-xs tracking-wider uppercase hover:brightness-110 transition-all"
                       >
                         <span>VIEW PROJECT</span>
@@ -193,7 +193,7 @@ export default function Projects() {
                       <a
                         href={project.repoUrl}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         aria-label={`${project.title} GitHub Repository`}
                         className="w-10 h-10 rounded-xl bg-[#111820] border border-[#29313B] hover:border-[#F59E0B] text-[#F5F5F5] flex items-center justify-center transition-colors"
                       >

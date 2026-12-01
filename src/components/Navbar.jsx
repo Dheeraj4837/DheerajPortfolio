@@ -89,7 +89,7 @@ export default function Navbar({ activeSection }) {
                   />
                 )}
                 <span className={`relative z-10 ${isActive ? 'text-[#0B0F14]' : 'text-[#A1A1AA] group-hover:text-[#F5F5F5]'}`}> 
-                  <span className="text-[10px] text-[#F59E0B]/60 mr-1.5 font-mono">{link.num}</span>
+                  
                   {link.label}
                 </span>
               </a>
@@ -151,7 +151,7 @@ export default function Navbar({ activeSection }) {
                     }`}
                   >
                     <span>{link.label}</span>
-                    <span className="font-mono text-xs text-[#F59E0B]/70">{link.num}</span>
+
                   </a>
                 );
               })}

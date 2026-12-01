@@ -73,9 +73,13 @@ export default function Contact() {
 
     setStatus({ type: 'submitting', message: '' });
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+
     try {
       const response = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
@@ -107,12 +111,16 @@ export default function Contact() {
       setForm(INITIAL_FORM);
       setErrors({});
     } catch (err) {
+      const isTimeout = err?.name === 'AbortError';
       setStatus({
         type: 'error',
-        message:
-          err?.message ||
-          `Unable to submit via FormSubmit right now. You can email directly at ${PERSONAL_INFO.email}.`,
+        message: isTimeout
+          ? `Request timed out. Please try again or email directly at ${PERSONAL_INFO.email}.`
+          : err?.message ||
+            `Unable to submit via FormSubmit right now. You can email directly at ${PERSONAL_INFO.email}.`,
       });
+    } finally {
+      clearTimeout(timeoutId);
     }
   };
 
